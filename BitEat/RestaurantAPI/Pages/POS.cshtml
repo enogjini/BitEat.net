@@ -1,0 +1,89 @@
+@page
+@model RestaurantAPI.Pages.POSModel
+@{
+    ViewData["Title"] = "POS";
+}
+
+<h1>Point of Sale</h1>
+
+<p>Welcome, <strong>@Model.CurrentUser?.Name</strong>! Add items to the order and submit.</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Menu</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Menu)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.Price.ToString("C")</td>
+                        <td>
+                            <form method="post" class="d-inline">
+                                <input type="hidden" name="ItemId" value="@item.Id" />
+                                <button type="submit" name="action" value="add" class="btn btn-sm btn-primary">Add</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="mt-3">
+            <label class="form-label">Select Table</label>
+            <select asp-for="SelectedTableNumber" class="form-select">
+                @foreach (var table in Model.Tables)
+                {
+                    <option value="@table.Number" selected="@(table.Number == Model.SelectedTableNumber ? "selected" : null)">Table @table.Number (Capacity @table.Capacity)</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <h4>Current Order</h4>
+        @if (!Model.CartItems.Any())
+        {
+            <p>No items in the order yet.</p>
+        }
+        else
+        {
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var group in Model.CartItems)
+                    {
+                        <tr>
+                            <td>@group.Item.Name</td>
+                            <td>@group.Count</td>
+                            <td>@(group.Item.Price * group.Count).ToString("C")</td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="2">Total</th>
+                        <th>@Model.CartTotal.ToString("C")</th>
+                    </tr>
+                </tfoot>
+            </table>
+            <form method="post">
+                <button type="submit" name="action" value="checkout" class="btn btn-success">Checkout</button>
+                <button type="submit" name="action" value="clear" class="btn btn-secondary">Clear</button>
+            </form>
+        }
+    </div>
+</div>

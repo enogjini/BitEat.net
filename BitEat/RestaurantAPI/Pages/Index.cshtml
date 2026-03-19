@@ -1,0 +1,60 @@
+﻿@page
+@model RestaurantAPI.Pages.IndexModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title mb-4">BitEat - Login</h2>
+
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger">@Model.ErrorMessage</div>
+                }
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Lloji</label>
+                        <select asp-for="Role" class="form-select" onchange="this.form.submit()">
+                            @foreach (var option in Model.Roles)
+                            {
+                                <option value="@option.Value" selected="@(option.Value == Model.Role ? "selected" : null)">@option.Text</option>
+                            }
+                        </select>
+                    </div>
+
+                    @if (Model.Role == "kamarier")
+                    {
+                        <div class="mb-3">
+                            <label class="form-label">Emri</label>
+                            <select asp-for="SelectedEmployeeId" class="form-select">
+                                <option value="">-- Zgjidhni --</option>
+                                @foreach (var emp in Model.Employees)
+                                {
+                                    <option value="@emp.Id" selected="@(emp.Id == Model.SelectedEmployeeId ? "selected" : null)">@emp.Name</option>
+                                }
+                            </select>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="mb-3">
+                            <label class="form-label">Emri</label>
+                            <input asp-for="Username" class="form-control" />
+                        </div>
+                    }
+
+                    <div class="mb-3">
+                        <label class="form-label">Fjalëkalimi</label>
+                        <input asp-for="Password" type="password" class="form-control" />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Hyrje</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

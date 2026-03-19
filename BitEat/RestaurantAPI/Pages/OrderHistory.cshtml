@@ -1,0 +1,43 @@
+@page
+@model RestaurantAPI.Pages.OrderHistoryModel
+@{
+    ViewData["Title"] = "Order History";
+}
+
+<h1>Order History</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Order #</th>
+            <th>Created</th>
+            <th>Table</th>
+            <th>By</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model.Orders)
+        {
+            <tr>
+                <td>@order.Id</td>
+                <td>@order.CreatedAt.ToString("g")</td>
+                <td>@order.TableNumber</td>
+                <td>@order.CreatedBy</td>
+                <td>@order.Total.ToString("C")</td>
+                <td>@order.Status</td>
+                <td>
+                    @if (order.Status != "Paid")
+                    {
+                        <form method="post" class="d-inline">
+                            <input type="hidden" name="orderId" value="@order.Id" />
+                            <button type="submit" name="action" value="markPaid" class="btn btn-sm btn-success">Mark Paid</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

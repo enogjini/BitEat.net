@@ -1,0 +1,36 @@
+@page
+@model RestaurantAPI.Pages.TablesModel
+@{
+    ViewData["Title"] = "Tables";
+}
+
+<h1>Tables</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Table</th>
+            <th>Capacity</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var table in Model.Tables)
+        {
+            <tr>
+                <td>@table.Number</td>
+                <td>@table.Capacity</td>
+                <td>
+                    @if (table.IsOccupied)
+                    {
+                        <span class="badge bg-danger">Occupied</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Available</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

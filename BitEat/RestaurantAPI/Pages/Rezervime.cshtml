@@ -1,0 +1,53 @@
+@page
+@model RestaurantAPI.Pages.RezervimeModel
+@{
+    ViewData["Title"] = "Rezervime";
+}
+
+<h1>Rezervime</h1>
+
+<p>Welcome, <strong>@Model.CurrentUser?.Name</strong>! View or add reservations below.</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Current Reservations</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Emri</th>
+                    <th>Data</th>
+                    <th>Numri i Personave</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Reservations)
+                {
+                    <tr>
+                        <td>@r.CustomerName</td>
+                        <td>@r.Date.ToString("yyyy-MM-dd")</td>
+                        <td>@r.PartySize</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-md-6">
+        <h4>Shto Rezervim</h4>
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Emri i klientit</label>
+                <input asp-for="NewReservation.CustomerName" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Data</label>
+                <input asp-for="NewReservation.Date" type="date" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Numri i Personave</label>
+                <input asp-for="NewReservation.PartySize" type="number" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-primary">Shto</button>
+        </form>
+    </div>
+</div>

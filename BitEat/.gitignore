@@ -1,0 +1,44 @@
+# Build results
+bin/
+obj/
+Debug/
+Release/
+*.exe
+*.dll
+*.pdb
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+*.userprefs
+.DS_Store
+
+# IDE
+.idea/
+.vs/
+*.swp
+*.swo
+
+# Dependencies
+node_modules/
+packages/
+
+# Local environment
+.env
+.env.local
+appsettings.Development.json
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*~
+
+# OS
+Thumbs.db
+.DS_Store
